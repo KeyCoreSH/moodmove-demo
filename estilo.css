@@ -59,7 +59,7 @@ nav button[aria-current]::after{content:"";height:3px;position:absolute;inset:au
 .kpi p{font-size:12.5px}
 .device{display:flex;flex-direction:column;position:relative}
 .device.box{overflow:hidden;padding:0}
-.visual{container-type:inline-size;display:grid;place-items:center;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 48% 35%,white,transparent 70%),linear-gradient(145deg,#F5F2FF,#E7E2FA);min-height:clamp(354px,29.3vw,405px);flex:1}
+.visual{container-type:inline-size;display:grid;place-items:center;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 48% 35%,white,transparent 70%),linear-gradient(145deg,rgb(113 66 232 / 7%),rgb(113 66 232 / 16%)),white;min-height:clamp(354px,29.3vw,405px);flex:1}
 .visual:before{content:"";position:absolute;inset:0;background:radial-gradient(circle, rgb(90 47 167 / .17) .8px,transparent 1px) 50% 50%/18px 18px;mask-image:radial-gradient(ellipse,transparent 5%,black 90%)}
 .visual:after{content:"";position:absolute;top:min(81%,calc(50% + 25cqw));width:58%;height:10%;transform:rotate(-9deg);border-radius:50%;background:rgb(44 9 100 / .23);filter:blur(15px);transition:opacity .4s}
 .visual.exploded:after{opacity:.4}
@@ -101,7 +101,7 @@ body:has(#viewer[open]){overflow:hidden}
 .controls i{color:var(--accent)}
 .controls button:nth-child(3) i{color:var(--blue)}
 .controls button:nth-child(4) i{color:var(--green)}
-.controls button:hover,.controls button:active{background:var(--soft);border-color:var(--accent)}
+.controls button:hover:not(:disabled),.controls button:active:not(:disabled){background:var(--soft);border-color:var(--accent)}
 #hardware p{margin-top:9px;font-size:13px}
 .movement{display:flex;flex-direction:column}
 .switch{gap:2px;background:var(--surface);padding:4px;border-radius:11px}
@@ -184,7 +184,7 @@ dialog img{width:100%;height:auto;border-radius:12px;margin-top:15px}
   #tip div{max-width:215px}
 }
 @media(max-width:358px){
-  .intro h1{font-size:18px}.state{font-size:10px;padding:4px 6px}
+  .intro h1{font-size:clamp(16px,5.6vw,19px)}.state{font-size:10px;padding:4px 6px}
   .kpi{padding:10px 6px}.kpi .group{font-size:11px}.log h2{font-size:15px}
   .actions button{padding:0 8px;font-size:13px}#legend span{font-size:10px}
   #legend{gap:5px}.device .controls button,#viewer .controls button{font-size:10px}.device .switch button{font-size:12px;padding:7px 8px}.device #controls{padding:9px 6px}.controls{gap:3px}
