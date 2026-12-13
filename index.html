@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MoodMove · Simulador 3D</title>
+<meta name="theme-color" content="#7142E8">
+<meta name="description" content="Explore o MoodMove em 3D e acompanhe giros, cliques e movimentos em uma sessão de testes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%237142E8'/%3E%3Cellipse cx='16' cy='16' rx='12' ry='8' transform='rotate(-35 16 16)' fill='%23dfd4ff'/%3E%3Ccircle cx='20' cy='13' r='5' fill='%2342207e'/%3E%3Ccircle cx='11' cy='20' r='2.5' fill='%236eecc0'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+<script defer src="icones.js"></script>
+<script defer src="simulacao.js"></script>
+<script defer src="painel.js"></script>
+<script defer src="modelo.min.js"></script>
+</head>
+<body data-demo>
+<header><div class="wrap top">
+  <div class="brand"><i data-icon="Brain"></i>MoodMove</div>
+  <nav aria-label="Navegação principal">
+    <button data-page="monitor" aria-current="page"><i data-icon="LayoutDashboard"></i>Monitoramento</button>
+    <button data-page="historico"><i data-icon="History"></i>Histórico</button>
+    <button id="about"><i data-icon="Cpu"></i>Dispositivo</button>
+  </nav>
+  <div class="group"><span id="mode" class="mode"><i data-icon="Radio"></i>Iniciando</span><button id="help" aria-label="Ajuda"><i data-icon="CircleHelp"></i></button></div>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <div><div class="group"><h1>Painel de interações</h1><span id="state" class="state" role="status">Aguardando</span></div>
+    <p id="caption">Aguardando a primeira leitura</p></div>
+    <div class="group actions">
+      <button id="pause" class="outline" disabled><i data-icon="Pause"></i>Pausar</button>
+      <button id="export" class="solid" disabled><i data-icon="Download"></i>Exportar CSV</button>
+    </div>
+  </div>
+  <div id="warning" role="alert" hidden></div>
+  <div id="monitor">
+    <div class="cols">
+      <section class="device box">
+        <div class="visual" id="stage">
+          <div class="row tools">
+            <button id="explode" aria-pressed="false" title="Separar ou reunir as peças"><i data-icon="Layers"></i>Vista explodida</button>
+            <div class="group">
+              <button id="restore" aria-label="Restaurar vista" title="Restaurar vista"><i data-icon="Focus"></i></button>
+              <button id="expand" aria-label="Ampliar modelo" title="Ampliar modelo"><i data-icon="Maximize"></i><i data-icon="X"></i></button>
+            </div>
+          </div>
+          <img width="800" height="533" src="assets/moodmove.webp" alt="MoodMove com seletor violeta e botão verde">
+          <canvas id="mood" aria-label="MoodMove em 3D. Use as setas para girar e a tecla Home para restaurar a vista." aria-describedby="modelHint" tabindex="0" hidden></canvas>
+          <div class="zoom"><button id="closer" title="Aproximar" aria-label="Aproximar"><i data-icon="Plus"></i></button><button id="farther" title="Afastar" aria-label="Afastar"><i data-icon="Minus"></i></button></div>
+          <div id="modelHint"><i data-icon="Hand"></i><span>Arraste para girar · Toque nos botões</span></div>
+          <div id="layerHint">Encaixe conceitual · Placa e bateria</div>
+        </div>
+        <div id="controls" hidden>
+          <div class="row controlHead">
+            <div class="switch" role="group" aria-label="Modo de simulação">
+              <button id="auto" aria-pressed="true">Automático</button>
+              <button id="manual" aria-pressed="false">Manual</button>
+            </div>
+            <button id="zero" title="Zerar a sessão simulada"><i data-icon="RefreshCw"></i>Zerar</button>
+          </div>
+          <div class="controls">
+            <button data-action="ccw" aria-label="Girar à esquerda"><i data-icon="RotateCcw"></i>Esquerda</button>
+            <button data-action="cw" aria-label="Girar à direita"><i data-icon="RotateCw"></i>Direita</button>
+            <button data-action="press" aria-label="Clicar no seletor"><i data-icon="CircleDot"></i>Seletor</button>
+            <button data-action="button" aria-label="Apertar botão verde"><i data-icon="Fingerprint"></i>Botão</button>
+            <button data-action="shake" id="shake"><i data-icon="Vibrate"></i>Agitar</button>
+          </div>
+        </div>
+        <div id="hardware" hidden>
+          <h3>Leitura da placa</h3>
+          <p>O painel consulta o dispositivo na rede local. Gire o seletor ou pressione um botão para conferir os contadores.</p>
+        </div>
+      </section>
+      <div class="stack">
+        <section class="metrics" aria-label="Contadores do dispositivo">
+          <div class="box kpi"><span class="group"><i data-icon="RotateCw"></i>Pulsos do seletor</span><strong id="turns">—</strong><p id="dirs">Pulsos nos dois sentidos</p></div>
+          <div class="box kpi"><span class="group"><i data-icon="CircleDot"></i>Cliques no seletor</span><strong id="press">—</strong><p>Botão do encoder</p></div>
+          <div class="box kpi"><span class="group"><i data-icon="Fingerprint"></i>Botão externo</span><strong id="button">—</strong><p>Pressões acumuladas</p></div>
+        </section>
+        <section class="box movement">
+          <div class="row graphHead">
+            <h2>Movimento</h2>
+            <div class="switch" role="group" aria-label="Sensor de movimento">
+              <button data-sensor="accel" aria-pressed="true">Acelerômetro</button>
+              <button data-sensor="gyro" aria-pressed="false">Giroscópio</button>
+            </div>
+          </div>
+          <div class="row params">
+            <span class="group" id="legend"></span>
+            <select id="period" aria-label="Intervalo do gráfico"><option value="30">Últimos 30 s</option><option value="60" selected>Último minuto</option><option value="300">Últimos 5 min</option></select>
+          </div>
+          <div id="plot" tabindex="0" role="slider" aria-label="Explorar amostras por segundo" aria-valuemin="0" aria-valuemax="60" aria-valuenow="60">
+            <svg id="graph" aria-hidden="true"></svg><div id="tip" hidden></div>
+          </div>
+          <div class="row units"><span>Valores brutos do MPU-6050</span><span id="last"></span></div>
+          <div class="row thermal"><span><i data-icon="Thermometer"></i>Temperatura do sensor</span><strong id="temp">—</strong></div>
+        </section>
+      </div>
+    </div>
+  </div>
+  <section class="box log">
+    <div class="row"><h2 id="logTitle">Interações recentes</h2><button class="link" id="viewAll">Ver histórico <i data-icon="ArrowRight"></i></button></div>
+    <div id="filters" hidden><label>Evento <select id="filter"><option value="all">Todos</option><option value="rot">Giros do seletor</option><option value="btn">Pressões</option><option value="motion" id="shakeFilter">Agitação simulada</option><option value="system">Sessão e sinal</option></select></label></div>
+    <div id="entries"></div>
+  </section>
+  <footer><span class="sig"></span><span id="note"></span></footer>
+</main>
+<dialog id="viewer" aria-label="Modelo ampliado do MoodMove"></dialog>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+  <div class="row"><h2 id="dialogTitle"></h2><button id="close" aria-label="Fechar"><i data-icon="X"></i></button></div>
+  <div id="dialogBody"></div>
+</dialog>
+</body>
+</html>
