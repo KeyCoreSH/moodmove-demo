@@ -9,23 +9,96 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%237142E8'/%3E%3Cellipse cx='16' cy='16' rx='12' ry='8' transform='rotate(-35 16 16)' fill='%23dfd4ff'/%3E%3Ccircle cx='20' cy='13' r='5' fill='%2342207e'/%3E%3Ccircle cx='11' cy='20' r='2.5' fill='%236eecc0'/%3E%3C/svg%3E">
 <style>body{margin:0;background:#F6F7FB;color:#0E002A;font-family:Inter,sans-serif}h1{font-family:Poppins,Inter,sans-serif}</style>
 <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css">
-<script defer src="icones.js"></script>
-<script defer src="simulacao.js"></script>
-<script defer src="painel.js"></script>
-<script defer src="modelo.min.js"></script>
+<link rel="stylesheet" href="estilo.css?v=23be47820f67">
+<script defer src="icones.js?v=0d387953c306"></script>
+<script defer src="simulacao.js?v=c5817921255d"></script>
+<script defer src="painel.js?v=8beb113306b5"></script>
+<script defer src="modelo.min.js?v=b569e45f9672"></script>
 </head>
 <body data-demo>
 <header><div class="wrap top">
   <div class="brand"><i data-icon="Brain"></i>MoodMove</div>
   <nav aria-label="Navegação principal">
     <button data-page="monitor" aria-current="page"><i data-icon="LayoutDashboard"></i>Monitoramento</button>
+    <button data-page="explorar"><i data-icon="Box"></i>Explorar 3D</button>
     <button data-page="historico"><i data-icon="History"></i>Histórico</button>
-    <button id="about"><i data-icon="Cpu"></i>Dispositivo</button>
   </nav>
-  <div class="group"><span id="mode" class="mode"><i data-icon="Radio"></i>Iniciando</span><button id="help" aria-label="Ajuda"><i data-icon="CircleHelp"></i></button></div>
+  <div class="group"><span id="mode" class="mode"><i data-icon="Radio"></i>Iniciando</span><button id="share" class="outline" hidden><i data-icon="Link2"></i>Copiar link</button><button id="help" aria-label="Ajuda"><i data-icon="CircleHelp"></i></button></div>
 </div></header>
 <main class="wrap">
+  <section id="explorer" aria-label="Explorador de componentes" hidden>
+    <div class="atlasHead">
+      <div><h1>Explorar o MoodMove</h1><p id="versionText"></p></div>
+      <div class="switch variant" role="group" aria-label="Versão do MoodMove">
+        <button data-variant="mecanico"><i data-icon="Boxes"></i>Mecânico</button>
+        <button data-variant="eletronico"><i data-icon="Cpu"></i>Eletrônico</button>
+      </div>
+    </div>
+    <div class="atlasGrid">
+      <section id="workbench" class="box" aria-label="Desenho interativo">
+        <div class="benchTop row">
+          <div class="views group" role="group" aria-label="Modo de visualização">
+            <button data-view="blueprint"><i data-icon="DraftingCompass"></i>Blueprint</button>
+            <button data-view="explodida"><i data-icon="Layers"></i>Explodida</button>
+            <button data-view="montado"><i data-icon="Box"></i>Montado</button>
+          </div>
+          <div class="group benchActions">
+            <button id="dimensions" title="Cotas do protótipo mecânico" aria-label="Cotas" aria-pressed="false"><i data-icon="Ruler"></i><span>Cotas</span></button>
+            <button id="annotations" title="Mostrar ou ocultar legendas" aria-label="Legendas" aria-pressed="true"><i data-icon="Tags"></i></button>
+            <button id="grow" title="Ampliar explorador" aria-label="Ampliar explorador"><i data-icon="Expand"></i></button>
+          </div>
+        </div>
+        <div id="sheet">
+          <canvas id="drawing" tabindex="0" aria-label="Modelo 3D interativo. Arraste ou use as setas para girar. A tecla Home restaura a vista."></canvas>
+          <div id="flat" hidden></div>
+          <svg id="leaders" aria-hidden="true"></svg>
+          <svg id="measures" aria-hidden="true"></svg>
+          <div id="pins" aria-label="Peças no desenho"></div>
+          <div class="sheetInfo"><span id="drawingRef"></span><span id="scaleNote"></span></div>
+          <div id="orbitTools">
+            <button id="fit" title="Restaurar vista" aria-label="Reenquadrar"><i data-icon="Focus"></i></button>
+            <button id="zoomPlus" title="Aproximar" aria-label="Aproximar desenho"><i data-icon="Plus"></i></button>
+            <button id="zoomMinus" title="Afastar" aria-label="Afastar desenho"><i data-icon="Minus"></i></button>
+          </div>
+          <span id="sheetHint"><i data-icon="Hand"></i>Arraste para girar</span>
+          <button id="returnAll" hidden><i data-icon="ArrowLeft"></i>Ver conjunto</button>
+        </div>
+        <div class="benchFoot">
+          <div id="spreadControl"><label for="separation">Separação</label><input id="separation" aria-label="Separação das peças" type="range" min="0" max="100" step="1" value="100"><output for="separation" id="percent"></output></div>
+          <div id="partStatus" hidden></div>
+          <select id="angle" aria-label="Ângulo de observação">
+            <option value="iso">Perspectiva</option><option value="top">Superior</option><option value="front">Frontal</option><option value="side">Lateral</option><option value="under">Inferior</option><option value="free" hidden>Vista livre</option>
+          </select>
+        </div>
+      </section>
+      <aside class="specColumn" aria-label="Navegação pelas peças">
+        <section class="box readout">
+          <div class="row">
+            <span id="partNo"></span>
+            <div class="group">
+              <button id="prevPart" aria-label="Componente anterior" title="Componente anterior"><i data-icon="ChevronLeft"></i></button>
+              <button id="nextPart" aria-label="Próximo componente" title="Próximo componente"><i data-icon="ChevronRight"></i></button>
+            </div>
+          </div>
+          <div id="details" aria-live="polite" aria-atomic="true">
+            <h2 id="partTitle"></h2>
+            <div id="partMeta" class="group"></div>
+            <p id="partCopy"></p>
+          </div>
+          <div class="partActions">
+            <button id="solo" class="solid"></button>
+            <button id="clearPart" class="outline" title="Limpar seleção" aria-label="Limpar seleção"><i data-icon="X"></i></button>
+          </div>
+        </section>
+        <section class="box inventory">
+          <div class="row"><h2>Componentes</h2><span id="partCount"></span></div>
+          <div id="parts"></div>
+        </section>
+      </aside>
+    </div>
+    <footer><span class="sig"></span><span id="sheetNote"></span></footer>
+  </section>
+  <div id="telemetry">
   <div class="intro">
     <div><div class="group"><h1>Painel de interações</h1><span id="state" class="state" role="status">Aguardando</span></div>
     <p id="caption">Aguardando a primeira leitura</p></div>
@@ -72,6 +145,7 @@
           <h3>Leitura da placa</h3>
           <p>O painel consulta o dispositivo na rede local. Gire o seletor ou pressione um botão para conferir os contadores.</p>
         </div>
+        <button id="openParts" class="link"><i data-icon="Layers"></i>Explorar componentes<i data-icon="ArrowRight"></i></button>
       </section>
       <div class="stack">
         <section class="metrics" aria-label="Contadores do dispositivo">
@@ -105,7 +179,8 @@
     <div id="filters" hidden><label>Evento <select id="filter"><option value="all">Todos</option><option value="rot">Giros do seletor</option><option value="btn">Pressões</option><option value="motion" id="shakeFilter">Agitação simulada</option><option value="system">Sessão e sinal</option></select></label></div>
     <div id="entries"></div>
   </section>
-  <footer><span class="sig"></span><span id="note"></span></footer>
+  <footer><span class="sig"></span><span id="note"></span><button class="link" id="about"><i data-icon="Cpu"></i>Dispositivo</button></footer>
+  </div>
 </main>
 <dialog id="viewer" aria-label="Modelo ampliado do MoodMove"></dialog>
 <dialog id="dialog" aria-labelledby="dialogTitle">

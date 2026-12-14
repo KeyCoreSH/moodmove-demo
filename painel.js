@@ -3,6 +3,7 @@
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
 const icon = name => `<i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${icones[name]}</svg></i>`;
+window.iconForAtlas=icon;
 $$('[data-icon]').forEach(el=>el.outerHTML=icon(el.dataset.icon));
 
 const axes = ['x','y','z'];
@@ -31,19 +32,35 @@ function renderEvents(){
     '<p class="empty">Nenhuma interação para mostrar.</p>';
 }
 
-function setPage(showHistory){
-  historyView=showHistory;
-  $('#monitor').hidden=showHistory;
-  $('#filters').hidden=!showHistory;
-  $('#logTitle').textContent=showHistory?'Histórico de interações':'Interações recentes';
-  $('#viewAll').innerHTML=showHistory?icon('ArrowLeft')+'Voltar ao painel':'Ver histórico'+icon('ArrowRight');
-  $$('[data-page]').forEach(btn=>btn.dataset.page===(showHistory?'historico':'monitor')?
+function setPage(){
+  const [route]=location.hash.slice(1).split('/');
+  const page=['historico','explorar'].includes(route)?route:'monitor';
+  const exploring=page==='explorar';
+  const pageChange=document.body.dataset.page!==page;
+  document.body.dataset.page=page;
+  if($('#viewer').open)$('#viewer').close();
+  if($('#dialog').open)$('#dialog').close();
+  $('#telemetry').hidden=$('#mode').hidden=exploring;
+  $('#explorer').hidden=$('#share').hidden=!exploring;
+  historyView=page==='historico';
+  $('#monitor').hidden=historyView;
+  $('#filters').hidden=!historyView;
+  $('#logTitle').textContent=historyView?'Histórico de interações':'Interações recentes';
+  $('#viewAll').innerHTML=historyView?icon('ArrowLeft')+'Voltar ao painel':'Ver histórico'+icon('ArrowRight');
+  $$('[data-page]').forEach(btn=>btn.dataset.page===page?
     btn.setAttribute('aria-current','page'):btn.removeAttribute('aria-current'));
-  renderEvents();draw();
-  window.scrollTo(0,0);
+  if(exploring)window.atlas?.show();
+  else{
+    document.title=historyView?'MoodMove · Histórico':'MoodMove · Simulador 3D';
+    window.atlas?.hide();
+    renderEvents();draw();
+  }
+  if(pageChange)window.scrollTo(0,0);
 }
-$$('[data-page]').forEach(btn=>btn.onclick=()=>setPage(btn.dataset.page==='historico'));
-$('#viewAll').onclick=()=>setPage(!historyView);
+window.addEventListener('hashchange',setPage);
+$$('[data-page]').forEach(btn=>btn.onclick=()=>{if(!btn.hasAttribute('aria-current')) location.hash=btn.dataset.page});
+$('#viewAll').onclick=()=>{location.hash=historyView?'monitor':'historico'};
+$('#openParts').onclick=()=>{location.hash='explorar/eletronico/explodida'};
 $('#filter').onchange=renderEvents;
 
 function validIMU(d){
@@ -147,7 +164,7 @@ $('#pause').onclick=()=>{
 };
 
 function draw(){
-  if(historyView)return;
+  if(historyView||$('#telemetry').hidden)return;
   const W=plot.clientWidth,H=plot.clientHeight;
   if(W<140||H<80)return;
   const left=W<500?43:53, width=W-left-10, top=13, height=H-top-31;
@@ -238,9 +255,15 @@ function explain(hardware){
   $('#dialog').showModal();
 }
 $('#about').onclick=()=>explain(true);
-$('#help').onclick=()=>explain(false);
+$('#help').onclick=()=>{
+  if($('#explorer').hidden)return explain(false);
+  $('#dialogTitle').textContent='Explorar o dispositivo';
+  $('#dialogBody').innerHTML='<p><b>Mecânico</b> mostra as sete peças do protótipo para impressão. <b>Eletrônico</b> mostra uma proposta com placa e sensores.</p><p>Toque numa peça, legenda ou linha da lista. Use as setas ao lado da ficha para percorrer as peças e <b>Isolar peça</b> para inspecionar um detalhe.</p><p>Arraste o desenho para girar. Com o desenho em foco, use as setas para girar e Home para restaurar. Use a barra de separação para abrir ou fechar o conjunto. Esc sai da vista ampliada ou do isolamento.</p><p>Na versão mecânica, o botão de régua <b>Cotas</b> mostra as dimensões em milímetros. Selecione a vista superior, frontal, lateral ou inferior.</p><p>Em aparelhos sem WebGL 2, o desenho esquemático continua navegável pelos números e pela lista.</p>';
+  $('#dialog').showModal();
+};
 $('#close').onclick=()=>$('#dialog').close();
 new ResizeObserver(draw).observe(plot);
+setPage();
 if(location.protocol==='file:' || document.body.hasAttribute('data-demo')) startDemo();
 else poll();
 setInterval(poll,1000);
