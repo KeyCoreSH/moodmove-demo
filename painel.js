@@ -32,41 +32,19 @@ function renderEvents(){
     '<p class="empty">Nenhuma interação para mostrar.</p>';
 }
 
-function setPage(){
-  const [route]=location.hash.slice(1).split('/');
-  const page=['monitor','historico','explorar'].includes(route)?route:'inicio';
-  const home=page==='inicio';
-  const exploring=page==='explorar';
-  const pageChange=document.body.dataset.page!==page;
-  document.body.dataset.page=page;
-  if($('#viewer').open)$('#viewer').close();
-  if($('#dialog').open)$('#dialog').close();
-  $('#inicio').hidden=!home;
-  $('header').hidden=$('main').hidden=home;
-  $('#telemetry').hidden=$('#mode').hidden=exploring||home;
-  $('#explorer').hidden=$('#share').hidden=!exploring;
+window.exibirPainel=page=>{
+  const visible=page==='monitor'||page==='historico';
+  $('#telemetry').hidden=$('#mode').hidden=!visible;
+  if(!visible)return;
   historyView=page==='historico';
-  $('#monitor').hidden=historyView;
+  $('#monitorContent').hidden=historyView;
   $('#filters').hidden=!historyView;
-  $('#logTitle').textContent=historyView?'Histórico de interações':'Interações recentes';
+  $('#panelHeading').textContent=historyView?'Histórico':'Painel de interações';
+  $('#logTitle').textContent=historyView?'Eventos da sessão':'Interações recentes';
+  $('#viewAll').href=historyView?'#monitor':'#historico';
   $('#viewAll').innerHTML=historyView?icon('ArrowLeft')+'Voltar ao painel':'Ver histórico'+icon('ArrowRight');
-  $$('nav [data-page]').forEach(btn=>btn.dataset.page===page?
-    btn.setAttribute('aria-current','page'):btn.removeAttribute('aria-current'));
-  if(home)window.site?.show(route);
-  else window.site?.hide();
-  if(page==='monitor')window.initMonitor?.();
-  if(exploring)window.atlas?.show();
-  else{
-    document.title=home?'MoodMove · Seu ritmo, nas suas mãos.':historyView?'MoodMove · Histórico':'MoodMove · Simulador 3D';
-    window.atlas?.hide();
-    if(!home)render();
-  }
-  if(pageChange&&!home)window.scrollTo(0,0);
-}
-window.addEventListener('hashchange',setPage);
-$$('nav [data-page]').forEach(btn=>btn.onclick=()=>{if(!btn.hasAttribute('aria-current')) location.hash=btn.dataset.page});
-$('#viewAll').onclick=()=>{location.hash=historyView?'monitor':'historico'};
-$('#openParts').onclick=()=>{location.hash='explorar/eletronico/explodida'};
+  render();
+};
 $('#filter').onchange=renderEvents;
 
 function validIMU(d){
@@ -278,7 +256,6 @@ $('#help').onclick=()=>{
 };
 $('#close').onclick=()=>$('#dialog').close();
 new ResizeObserver(draw).observe(plot);
-setPage();
 if(location.protocol==='file:' || document.body.hasAttribute('data-demo')) startDemo();
 else poll();
 setInterval(poll,1000);

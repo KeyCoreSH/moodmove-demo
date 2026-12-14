@@ -20,38 +20,48 @@
 <style>body{margin:0;background:#F6F7FB;color:#0E002A;font-family:Inter,sans-serif}h1{font-family:Poppins,Inter,sans-serif}</style>
 <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/poppins.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=dbcf7fd51393">
-<script defer src="icones.js?v=98790ee6b17d"></script>
+<link rel="stylesheet" href="estilo.css?v=cd1840cd1825">
+<script defer src="icones.js?v=66f886d2733c"></script>
 <script defer src="simulacao.js?v=c5817921255d"></script>
-<script defer src="painel.js?v=0fc3ab818fc5"></script>
-<script defer src="modelo.min.js?v=fa8f76317b18"></script>
+<script defer src="painel.js?v=f0f3683b68af"></script>
+<script defer src="modelo.min.js?v=524d6a61a8f7"></script>
 </head>
 <body data-demo>
+<header id="siteHeader" class="home">
+  <div class="siteBar siteWidth">
+    <a class="mark" href="#inicio" aria-label="MoodMove, início"><img src="assets/mm-logo.svg" width="344" height="52" alt="MoodMove"></a>
+    <button id="openMenu" aria-label="Menu principal" aria-controls="siteLinks" aria-expanded="false"><i data-icon="Menu"></i><i data-icon="X"></i></button>
+    <nav class="siteLinks" id="siteLinks" aria-label="Navegação principal">
+      <a href="#inicio" data-page="inicio"><i data-icon="House"></i>Início</a>
+      <div class="learn">
+        <button id="openLearn" aria-controls="learnLinks" aria-expanded="false">O MoodMove <i data-icon="ChevronDown"></i></button>
+        <div id="learnLinks">
+          <a href="#sobre" data-page="sobre"><i data-icon="Info"></i>O que é o MoodMove?</a>
+          <a href="#como-funciona" data-page="como-funciona"><i data-icon="Pointer"></i>Como funciona</a>
+          <a href="#duvidas" data-page="duvidas"><i data-icon="CircleHelp"></i>Dúvidas</a>
+        </div>
+      </div>
+      <a href="#teste" data-page="teste"><i data-icon="CirclePlay"></i>Simulador</a>
+      <a href="#explorar/mecanico/blueprint" data-page="explorar" id="goExplore"><i data-icon="Box"></i>Explorar 3D</a>
+      <a href="#historico" data-page="historico"><i data-icon="History"></i>Histórico</a>
+    </nav>
+    <a class="pill openPanel" href="#monitor" data-page="monitor"><i data-icon="LayoutDashboard"></i><span>Abrir painel</span></a>
+  </div>
+</header>
 <div id="inicio" class="home" role="main">
   <div class="splash">
-    <div class="siteBar siteWidth" role="banner">
-      <a class="mark" href="#inicio" aria-label="MoodMove, início"><img src="assets/mm-logo.svg" width="344" height="52" alt="MoodMove"></a>
-      <button id="openMenu" aria-label="Menu" aria-controls="siteLinks" aria-expanded="false"><i data-icon="Menu"></i><i data-icon="X"></i></button>
-      <div class="siteLinks" id="siteLinks" role="navigation" aria-label="Site">
-        <a href="#sobre">O MoodMove</a>
-        <a href="#como-funciona">Como funciona</a>
-        <a href="#explorar/mecanico/blueprint">Explorar 3D</a>
-        <a href="#duvidas">Dúvidas</a>
-      </div>
-      <a class="pill openPanel" href="#monitor">Abrir painel <i data-icon="ArrowUpRight"></i></a>
-    </div>
     <section class="siteWidth hero" aria-label="Demonstração do MoodMove">
       <div id="pitch">
         <span class="prototype">Protótipo em teste</span>
         <h1>Seu ritmo,<br><span>nas suas <span class="underline">mãos.<svg viewBox="0 0 230 23" aria-hidden="true"><path d="M5 18Q87 -3 222 11Q225 12 221 14Q116 7 7 23Q-1 23 5 18Z"/></svg></span></span></h1>
         <p>Um dispositivo sensorial de mão para pessoas neurodivergentes. Gire, pressione e acompanhe cada gesto em tempo real.</p>
         <div class="siteActions">
-          <button class="pill" id="playHero" aria-controls="playground"><i data-icon="Box"></i><span>Experimentar em 3D</span></button>
+          <a href="#teste" class="pill" id="playHero" aria-controls="playground"><i data-icon="Box"></i><span>Experimentar em 3D</span></a>
           <a class="inlineLink" href="#como-funciona">Como funciona <i data-icon="ArrowDown"></i></a>
         </div>
       </div>
       <div id="playground" hidden>
-        <button class="inlineLink" id="exitHero"><i data-icon="ArrowLeft"></i> Voltar ao início</button>
+        <a href="#inicio" class="inlineLink" id="exitHero"><i data-icon="ArrowLeft"></i> Voltar ao início</a>
         <h2>Teste os gestos.</h2>
         <p id="playTip">Arraste o disco roxo para os lados ou use os controles. Toque no centro do disco para clicar.</p>
         <div class="playKeys" role="group" aria-label="Controles da simulação">
@@ -62,7 +72,7 @@
           <button data-gesture="shake"><i data-icon="Vibrate"></i>Agitar</button>
         </div>
         <div class="playNote"><span id="trialCount">Seus gestos · 0</span><span id="trialInfo">Simulação</span></div>
-        <a href="#monitor" class="pill">Ver no painel <i data-icon="ArrowUpRight"></i></a>
+        <a href="#monitor" class="pill">Ver no painel <i data-icon="ArrowRight"></i></a>
       </div>
       <div class="showcase" id="showcase">
         <div class="product">
@@ -116,7 +126,7 @@
           <h3>Painel em tempo real</h3>
           <p>Acompanhe a sessão, filtre os gestos no histórico ou exporte as leituras em CSV.</p>
           <div class="siteActions">
-            <a class="inlineLink" href="#monitor">Abrir painel <i data-icon="ArrowUpRight"></i></a>
+            <a class="inlineLink" href="#monitor">Abrir painel <i data-icon="ArrowRight"></i></a>
             <a class="inlineLink" href="#historico">Ver histórico <i data-icon="History"></i></a>
           </div>
           <div class="miniPanel">
@@ -151,22 +161,20 @@
       </div>
     </section>
   </div>
-  <div class="siteFoot siteWidth" role="contentinfo">
-    <a class="mark" href="#inicio"><img src="assets/mm-logo.svg" width="344" height="52" alt="MoodMove"></a>
-    <span>Um projeto da KeyCore Tech Hub</span>
-    <a href="#inicio" class="inlineLink">Voltar ao topo <i data-icon="ArrowUp"></i></a>
-  </div>
 </div>
-<header hidden><div class="wrap top">
-  <a class="mark" href="#inicio" aria-label="MoodMove, voltar ao início"><img src="assets/mm-logo.svg" width="344" height="52" alt="MoodMove"></a>
-  <nav aria-label="Navegação principal">
-    <button data-page="monitor" aria-current="page"><i data-icon="LayoutDashboard"></i>Monitoramento</button>
-    <button data-page="explorar"><i data-icon="Box"></i>Explorar 3D</button>
-    <button data-page="historico"><i data-icon="History"></i>Histórico</button>
-  </nav>
-  <div class="group"><span id="mode" class="mode"><i data-icon="Radio"></i>Iniciando</span><button id="share" class="outline" hidden><i data-icon="Link2"></i>Copiar link</button><button id="help" aria-label="Ajuda"><i data-icon="CircleHelp"></i></button></div>
-</div></header>
-<main class="wrap" hidden>
+<main class="wrap" id="app" hidden>
+  <div class="contextBar">
+    <nav class="trail" aria-label="Caminho da página">
+      <a href="#inicio" aria-label="Início"><i data-icon="House"></i><span>Início</span></a>
+      <span id="panelStep" hidden><i data-icon="ChevronRight"></i><a href="#monitor">Painel</a></span>
+      <i data-icon="ChevronRight"></i><span id="crumbLabel" aria-current="page"></span>
+    </nav>
+    <div class="group">
+      <span id="mode" class="mode"><i data-icon="Radio"></i>Iniciando</span>
+      <button id="share" class="outline" hidden><i data-icon="Link2"></i>Copiar link</button>
+      <button id="help" aria-label="Ajuda"><i data-icon="CircleHelp"></i></button>
+    </div>
+  </div>
   <section id="explorer" aria-label="Explorador de componentes" hidden>
     <div class="atlasHead">
       <div><h1>Explorar o MoodMove</h1><p id="versionText"></p></div>
@@ -239,9 +247,9 @@
     </div>
     <footer><span class="sig"></span><span id="sheetNote"></span></footer>
   </section>
-  <div id="telemetry">
+  <div id="telemetry" hidden>
   <div class="intro">
-    <div><div class="group"><h1>Painel de interações</h1><span id="state" class="state" role="status">Aguardando</span></div>
+    <div><div class="group"><h1 id="panelHeading">Painel de interações</h1><span id="state" class="state" role="status">Aguardando</span></div>
     <p id="caption">Aguardando a primeira leitura</p></div>
     <div class="group actions">
       <button id="pause" class="outline" disabled><i data-icon="Pause"></i>Pausar</button>
@@ -249,7 +257,7 @@
     </div>
   </div>
   <div id="warning" role="alert" hidden></div>
-  <div id="monitor">
+  <div id="monitorContent">
     <div class="cols">
       <section class="device box">
         <div class="visual" id="stage">
@@ -286,7 +294,7 @@
           <h3>Leitura da placa</h3>
           <p>O painel consulta o dispositivo na rede local. Gire o seletor ou pressione um botão para conferir os contadores.</p>
         </div>
-        <button id="openParts" class="link"><i data-icon="Layers"></i>Explorar componentes<i data-icon="ArrowRight"></i></button>
+        <a href="#explorar/eletronico/explodida" id="openParts" class="link"><i data-icon="Layers"></i>Explorar componentes<i data-icon="ArrowRight"></i></a>
       </section>
       <div class="stack">
         <section class="metrics" aria-label="Contadores do dispositivo">
@@ -316,13 +324,20 @@
     </div>
   </div>
   <section class="box log">
-    <div class="row"><h2 id="logTitle">Interações recentes</h2><button class="link" id="viewAll">Ver histórico <i data-icon="ArrowRight"></i></button></div>
+    <div class="row"><h2 id="logTitle">Interações recentes</h2><a class="link" id="viewAll" href="#historico">Ver histórico <i data-icon="ArrowRight"></i></a></div>
     <div id="filters" hidden><label>Evento <select id="filter"><option value="all">Todos</option><option value="rot">Giros do seletor</option><option value="btn">Pressões</option><option value="motion" id="shakeFilter">Agitação simulada</option><option value="system">Sessão e sinal</option></select></label></div>
     <div id="entries"></div>
   </section>
   <footer><span class="sig"></span><span id="note"></span><button class="link" id="about"><i data-icon="Cpu"></i>Dispositivo</button></footer>
   </div>
 </main>
+<div class="home" id="siteFooter" role="contentinfo">
+  <div class="siteFoot siteWidth">
+    <a class="mark" href="#inicio"><img src="assets/mm-logo.svg" width="344" height="52" alt="MoodMove"></a>
+    <span>Um projeto da KeyCore Tech Hub</span>
+    <a href="#inicio" class="inlineLink" id="toStart">Voltar ao topo <i data-icon="ArrowUp"></i></a>
+  </div>
+</div>
 <dialog id="viewer" aria-label="Modelo ampliado do MoodMove"></dialog>
 <dialog id="dialog" aria-labelledby="dialogTitle">
   <div class="row"><h2 id="dialogTitle"></h2><button id="close" aria-label="Fechar"><i data-icon="X"></i></button></div>
