@@ -528,10 +528,9 @@ body.atlasFull{overflow:hidden}
   .faq{grid-template-columns:.6fr 1fr}
   .home .aboutSection p{font-size:15px;margin-top:12px}
   .aboutSection h2{font-size:30px}
-  .inHand{aspect-ratio:.9}
 }
 @media(min-width:761px) and (max-width:1080px){
-  .inHand img{object-position:32% center}
+  .inHand img{object-position:38% center}
 }
 @media(max-width:760px){
   .siteBar .mark img{width:clamp(132px,40vw,176px)}
