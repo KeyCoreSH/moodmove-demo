@@ -3,21 +3,162 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MoodMove · Simulador 3D</title>
+<title>MoodMove · Seu ritmo, nas suas mãos.</title>
+<meta property="og:title" content="MoodMove · Seu ritmo, nas suas mãos.">
+<meta property="og:description" content="Conheça o dispositivo sensorial de mão e experimente o protótipo em 3D.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://keycoresh.github.io/moodmove-demo/">
+<meta property="og:image" content="https://keycoresh.github.io/moodmove-demo/assets/moodmove-capa.jpg">
+<meta property="og:image:alt" content="MoodMove com seletor violeta e botão verde sobre fundo lavanda">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#7142E8">
-<meta name="description" content="Explore o MoodMove em 3D e acompanhe giros, cliques e movimentos em uma sessão de testes.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%237142E8'/%3E%3Cellipse cx='16' cy='16' rx='12' ry='8' transform='rotate(-35 16 16)' fill='%23dfd4ff'/%3E%3Ccircle cx='20' cy='13' r='5' fill='%2342207e'/%3E%3Ccircle cx='11' cy='20' r='2.5' fill='%236eecc0'/%3E%3C/svg%3E">
+<meta name="description" content="Conheça o MoodMove, dispositivo sensorial de mão para pessoas neurodivergentes. Experimente o protótipo em 3D e acompanhe os gestos no painel.">
+<link rel="icon" type="image/svg+xml" href="assets/mm-simbolo.svg">
 <style>body{margin:0;background:#F6F7FB;color:#0E002A;font-family:Inter,sans-serif}h1{font-family:Poppins,Inter,sans-serif}</style>
 <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=5412fa1751a0">
-<script defer src="icones.js?v=0d387953c306"></script>
+<link rel="preload" href="assets/poppins.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css?v=6ae94c910ea0">
+<script defer src="icones.js?v=98790ee6b17d"></script>
 <script defer src="simulacao.js?v=c5817921255d"></script>
-<script defer src="painel.js?v=8beb113306b5"></script>
-<script defer src="modelo.min.js?v=fd0d1fd31110"></script>
+<script defer src="painel.js?v=0fc3ab818fc5"></script>
+<script defer src="modelo.min.js?v=fa8f76317b18"></script>
 </head>
 <body data-demo>
-<header><div class="wrap top">
-  <div class="brand"><i data-icon="Brain"></i>MoodMove</div>
+<div id="inicio" class="home" role="main">
+  <div class="splash">
+    <div class="siteBar siteWidth" role="banner">
+      <a class="mark" href="#inicio" aria-label="MoodMove, início"><img src="assets/mm-logo.svg" width="344" height="52" alt="MoodMove"></a>
+      <button id="openMenu" aria-label="Menu" aria-controls="siteLinks" aria-expanded="false"><i data-icon="Menu"></i><i data-icon="X"></i></button>
+      <div class="siteLinks" id="siteLinks" role="navigation" aria-label="Site">
+        <a href="#sobre">O MoodMove</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#explorar/mecanico/blueprint">Explorar 3D</a>
+        <a href="#duvidas">Dúvidas</a>
+      </div>
+      <a class="pill openPanel" href="#monitor">Abrir painel <i data-icon="ArrowUpRight"></i></a>
+    </div>
+    <section class="siteWidth hero" aria-label="Demonstração do MoodMove">
+      <div id="pitch">
+        <span class="prototype">Protótipo em teste</span>
+        <h1>Seu ritmo,<br><span>nas suas <span class="underline">mãos.<svg viewBox="0 0 230 23" aria-hidden="true"><path d="M5 18Q87 -3 222 11Q225 12 221 14Q116 7 7 23Q-1 23 5 18Z"/></svg></span></span></h1>
+        <p>Um dispositivo sensorial de mão para pessoas neurodivergentes. Gire, pressione e acompanhe cada gesto em tempo real.</p>
+        <div class="siteActions">
+          <button class="pill" id="playHero" aria-controls="playground"><i data-icon="Box"></i><span>Experimentar em 3D</span></button>
+          <a class="inlineLink" href="#como-funciona">Como funciona <i data-icon="ArrowDown"></i></a>
+        </div>
+      </div>
+      <div id="playground" hidden>
+        <button class="inlineLink" id="exitHero"><i data-icon="ArrowLeft"></i> Voltar ao início</button>
+        <h2>Teste os gestos.</h2>
+        <p id="playTip">Arraste o disco roxo para os lados ou use os controles. Toque no centro do disco para clicar.</p>
+        <div class="playKeys" role="group" aria-label="Controles da simulação">
+          <button data-gesture="ccw" aria-label="Girar para a esquerda"><i data-icon="RotateCcw"></i>Esquerda</button>
+          <button data-gesture="cw" aria-label="Girar para a direita"><i data-icon="RotateCw"></i>Direita</button>
+          <button data-gesture="press" aria-label="Pressionar o seletor"><i data-icon="CircleDot"></i>Seletor</button>
+          <button data-gesture="button" aria-label="Pressionar o botão verde"><i data-icon="Fingerprint"></i>Botão</button>
+          <button data-gesture="shake"><i data-icon="Vibrate"></i>Agitar</button>
+        </div>
+        <div class="playNote"><span id="trialCount">Seus gestos · 0</span><span id="trialInfo">Simulação</span></div>
+        <a href="#monitor" class="pill">Ver no painel <i data-icon="ArrowUpRight"></i></a>
+      </div>
+      <div class="showcase" id="showcase">
+        <div class="product">
+          <svg aria-hidden="true" class="orbit" viewBox="0 0 640 520" fill="none">
+            <g transform="rotate(-26 320 260)">
+              <ellipse cx="320" cy="260" rx="360" ry="125" stroke="currentColor" stroke-width="1.35" stroke-dasharray="5 7"/>
+              <circle cx="13" cy="195" r="6.5" fill="currentColor"/>
+              <circle cx="637" cy="319" r="8" fill="var(--mint)"/>
+            </g>
+            <g stroke="currentColor" stroke-width="6.8" stroke-linecap="round"><path d="M140 120l-31-12M170 95l-10-33M124 148l-22 3"/></g>
+            <path stroke="currentColor" stroke-width="5.4" stroke-linecap="round" d="M485 412c17 2 48 3 53-13s-19-19-22 0 19 27 50 22"/>
+          </svg>
+          <div class="ground"></div>
+          <img src="assets/moodmove.webp" width="800" height="533" alt="MoodMove lilás com seletor roxo e botão verde" fetchpriority="high">
+          <canvas id="heroModel" tabindex="0" aria-label="MoodMove 3D. Use as setas para girar, Enter para clicar no seletor, espaço para apertar o botão e Home para restaurar a vista."></canvas>
+          <div id="heroResult" role="status"></div>
+        </div>
+        <div class="modelBar">
+          <div id="heroHint"><i data-icon="Rotate3d"></i><span>Arraste para girar</span></div>
+          <a href="#explorar/eletronico/explodida" class="inlineLink" id="heroParts" hidden>Explorar peças <i data-icon="ArrowRight"></i></a>
+          <button id="heroLayers" title="Abrir vista explodida" aria-label="Vista explodida" aria-pressed="false"><i data-icon="Layers"></i></button>
+          <button id="heroReset" title="Restaurar vista" aria-label="Restaurar vista"><i data-icon="RefreshCw"></i></button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div>
+    <section class="siteWidth aboutSection" id="sobre">
+      <div class="inHand">
+        <img src="assets/gesto.webp" alt="Ilustração do protótipo na palma da mão, com o polegar apoiado no seletor" width="1170" height="878" loading="lazy">
+      </div>
+      <div>
+        <div class="kicker">O que é o MoodMove?</div>
+        <h2>Um jeito de explorar<br> o movimento.</h2>
+        <p>O MoodMove é um objeto tátil pensado para crianças e adultos neurodivergentes. Cabe na palma da mão e deixa cada pessoa escolher o gesto, a velocidade e a hora de parar.</p>
+        <p>Na simulação, cada interação ganha um registro. Você pode rever a sequência ou usá-la para conversar com alguém de confiança.</p>
+        <a href="#teste" class="inlineLink">Testar os gestos <i data-icon="ArrowRight"></i></a>
+      </div>
+    </section>
+    <section id="como-funciona" class="siteWidth how">
+      <div class="kicker">Como funciona</div>
+      <h2>Do toque ao painel.</h2>
+      <div class="gestures">
+        <div><i data-icon="RotateCw"></i><h3>Gire o seletor</h3><p>Deslize o disco roxo para um lado e para o outro. O painel conta os giros em cada direção.</p></div>
+        <div><i data-icon="Pointer"></i><h3>Pressione e solte</h3><p>Toque no centro do seletor ou aperte o botão verde. Cada um tem seu próprio contador.</p></div>
+        <div><i data-icon="Vibrate"></i><h3>Agite o aparelho</h3><p>Use o comando Agitar para ver a resposta do acelerômetro e do giroscópio nos três eixos.</p></div>
+      </div>
+      <div class="features">
+        <section class="preview">
+          <div class="kicker"><i data-icon="Activity"></i> Dados simulados</div>
+          <h3>Painel em tempo real</h3>
+          <p>Acompanhe a sessão, filtre os gestos no histórico ou exporte as leituras em CSV.</p>
+          <div class="siteActions">
+            <a class="inlineLink" href="#monitor">Abrir painel <i data-icon="ArrowUpRight"></i></a>
+            <a class="inlineLink" href="#historico">Ver histórico <i data-icon="History"></i></a>
+          </div>
+          <div class="miniPanel">
+            <div class="miniStats">
+              <div>Giros<b id="miniTurns">—</b></div>
+              <div>Seletor<b id="miniDial">—</b></div>
+              <div>Botão<b id="miniButton">—</b></div>
+            </div>
+            <div class="miniLabel">Acelerômetro <span>Últimos 60 s</span></div>
+            <svg aria-label="Prévia do acelerômetro em três eixos" role="img" id="miniGraph" viewBox="0 0 420 106"></svg>
+          </div>
+        </section>
+        <section class="inside">
+          <div class="kicker"><i data-icon="Layers"></i> Explorar 3D</div>
+          <h3>Por dentro do MoodMove</h3>
+          <p>Separe as peças, confira medidas e veja onde ficam os componentes eletrônicos.</p>
+          <div class="siteActions">
+            <a href="#explorar/mecanico/blueprint" class="inlineLink">Blueprint <i data-icon="DraftingCompass"></i></a>
+            <a href="#explorar/eletronico/explodida" class="inlineLink">Vista explodida <i data-icon="Layers"></i></a>
+          </div>
+          <a id="partPreview" href="#explorar/mecanico/blueprint" aria-label="Explorar as sete peças mecânicas em 3D"></a>
+        </section>
+      </div>
+    </section>
+    <section class="siteWidth faq" id="duvidas">
+      <div><div class="kicker">Dúvidas</div><h2>Perguntas<br> frequentes.</h2></div>
+      <div>
+        <details><summary>Preciso ter o aparelho para experimentar?<i data-icon="Plus"></i></summary><p>Você pode fazer o <a href="#teste">teste no navegador</a> com o mouse, o toque ou o teclado. O painel começa com cinco minutos de exemplo. Para começar do zero, escolha Manual e depois Zerar no painel.</p></details>
+        <details><summary>O MoodMove identifica emoções?<i data-icon="Plus"></i></summary><p>Não. Os registros mostram giros, cliques e movimentos. Só a própria pessoa pode contar como se sentiu. A demonstração não faz avaliações clínicas.</p></details>
+        <details><summary>O que acontece com os meus dados?<i data-icon="Plus"></i></summary><p>Na demonstração pública, as leituras são simuladas no navegador. O histórico guarda até 200 eventos e desaparece ao recarregar a página. Para guardar até 3.600 amostras da sessão, use Exportar CSV no painel.</p></details>
+        <details><summary>O protótipo já está pronto?<i data-icon="Plus"></i></summary><p>O projeto está em testes. A <a href="#explorar/mecanico/blueprint">versão mecânica</a> tem sete peças para avaliar a pegada e os encaixes. A <a href="#explorar/eletronico/explodida">versão eletrônica</a> mostra uma proposta de montagem com ESP32-C3 e sensor de movimento.</p></details>
+      </div>
+    </section>
+  </div>
+  <div class="siteFoot siteWidth" role="contentinfo">
+    <a class="mark" href="#inicio"><img src="assets/mm-logo.svg" width="344" height="52" alt="MoodMove"></a>
+    <span>Um projeto da KeyCore Tech Hub</span>
+    <a href="#inicio" class="inlineLink">Voltar ao topo <i data-icon="ArrowUp"></i></a>
+  </div>
+</div>
+<header hidden><div class="wrap top">
+  <a class="mark" href="#inicio" aria-label="MoodMove, voltar ao início"><img src="assets/mm-logo.svg" width="344" height="52" alt="MoodMove"></a>
   <nav aria-label="Navegação principal">
     <button data-page="monitor" aria-current="page"><i data-icon="LayoutDashboard"></i>Monitoramento</button>
     <button data-page="explorar"><i data-icon="Box"></i>Explorar 3D</button>
@@ -25,7 +166,7 @@
   </nav>
   <div class="group"><span id="mode" class="mode"><i data-icon="Radio"></i>Iniciando</span><button id="share" class="outline" hidden><i data-icon="Link2"></i>Copiar link</button><button id="help" aria-label="Ajuda"><i data-icon="CircleHelp"></i></button></div>
 </div></header>
-<main class="wrap">
+<main class="wrap" hidden>
   <section id="explorer" aria-label="Explorador de componentes" hidden>
     <div class="atlasHead">
       <div><h1>Explorar o MoodMove</h1><p id="versionText"></p></div>

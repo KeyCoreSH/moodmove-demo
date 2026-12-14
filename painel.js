@@ -34,31 +34,37 @@ function renderEvents(){
 
 function setPage(){
   const [route]=location.hash.slice(1).split('/');
-  const page=['historico','explorar'].includes(route)?route:'monitor';
+  const page=['monitor','historico','explorar'].includes(route)?route:'inicio';
+  const home=page==='inicio';
   const exploring=page==='explorar';
   const pageChange=document.body.dataset.page!==page;
   document.body.dataset.page=page;
   if($('#viewer').open)$('#viewer').close();
   if($('#dialog').open)$('#dialog').close();
-  $('#telemetry').hidden=$('#mode').hidden=exploring;
+  $('#inicio').hidden=!home;
+  $('header').hidden=$('main').hidden=home;
+  $('#telemetry').hidden=$('#mode').hidden=exploring||home;
   $('#explorer').hidden=$('#share').hidden=!exploring;
   historyView=page==='historico';
   $('#monitor').hidden=historyView;
   $('#filters').hidden=!historyView;
   $('#logTitle').textContent=historyView?'Histórico de interações':'Interações recentes';
   $('#viewAll').innerHTML=historyView?icon('ArrowLeft')+'Voltar ao painel':'Ver histórico'+icon('ArrowRight');
-  $$('[data-page]').forEach(btn=>btn.dataset.page===page?
+  $$('nav [data-page]').forEach(btn=>btn.dataset.page===page?
     btn.setAttribute('aria-current','page'):btn.removeAttribute('aria-current'));
+  if(home)window.site?.show(route);
+  else window.site?.hide();
+  if(page==='monitor')window.initMonitor?.();
   if(exploring)window.atlas?.show();
   else{
-    document.title=historyView?'MoodMove · Histórico':'MoodMove · Simulador 3D';
+    document.title=home?'MoodMove · Seu ritmo, nas suas mãos.':historyView?'MoodMove · Histórico':'MoodMove · Simulador 3D';
     window.atlas?.hide();
-    renderEvents();draw();
+    if(!home)render();
   }
-  if(pageChange)window.scrollTo(0,0);
+  if(pageChange&&!home)window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',setPage);
-$$('[data-page]').forEach(btn=>btn.onclick=()=>{if(!btn.hasAttribute('aria-current')) location.hash=btn.dataset.page});
+$$('nav [data-page]').forEach(btn=>btn.onclick=()=>{if(!btn.hasAttribute('aria-current')) location.hash=btn.dataset.page});
 $('#viewAll').onclick=()=>{location.hash=historyView?'monitor':'historico'};
 $('#openParts').onclick=()=>{location.hash='explorar/eletronico/explodida'};
 $('#filter').onchange=renderEvents;
@@ -67,6 +73,7 @@ function validIMU(d){
   return d && (d.temperature!==0 || axes.some(a=>d.accel[a]!==0 || d.gyro[a]!==0));
 }
 function render(){
+  if($('#telemetry').hidden)return;
   const virtual=mode==='demo';
   const current=missing?null:last;
   const stamp=last?clock.format(last.t):'Sem leituras';
@@ -134,6 +141,14 @@ function changeMode(auto){
   record(Date.now(),auto?'Modo automático':'Modo manual',auto?'Gestos simulados':'Somente suas ações','Hand');
   render();
 }
+// A vitrine só envia comandos à simulação. Leituras reais e pausas ficam intactas.
+window.gestoSite=action=>{
+  if(mode!=='demo'||stopped)return false;
+  changeMode(false);
+  simulate(action);
+  return true;
+};
+window.previaSite=()=>mode==='demo'?samples.slice(-160):[];
 $('#auto').onclick=()=>changeMode(true);
 $('#manual').onclick=()=>changeMode(false);
 $('#zero').onclick=()=>{
