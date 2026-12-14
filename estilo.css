@@ -530,6 +530,9 @@ body.atlasFull{overflow:hidden}
   .aboutSection h2{font-size:30px}
   .inHand{aspect-ratio:.9}
 }
+@media(min-width:761px) and (max-width:1080px){
+  .inHand img{object-position:32% center}
+}
 @media(max-width:760px){
   .siteBar .mark img{width:clamp(132px,40vw,176px)}
   .siteBar{height:70px;gap:8px}
